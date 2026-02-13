@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Pranto 💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.7);
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+.card {
+  width: 340px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  text-align: center;
+  padding: 25px;
+  transform: scale(0);
+  animation: pop 1s ease forwards;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes pop {
+  to { transform: scale(1); }
+}
+
+h1 {
+  color: #ff4b7d;
+  font-size: 22px;
+}
+
+p {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  background: #ff4b7d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #ff2e6e;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Happy Valentine’s Day Pranto 💖</h1>
+  <p>
+  Our 6 years will be completed this 23 February… 🥹💞
+  </p>
+
+  <button onclick="showMessage()">Open My Heart 💌</button>
+
+  <p id="secret" class="hidden">
+    From the first day until today,  
+    you have been my safest place,  
+    my favorite person,  
+    and my forever choice. 💖<br><br>
+
+    6 beautiful years with you feels like the sweetest love story.  
+    And I still choose you — every single day. 💘<br><br>
+
+    I love you endlessly.  
+    — Yours always, Proma 💋
+  </p>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("secret").classList.remove("hidden");
+}
+
+/* Create Floating Hearts */
+for (let i = 0; i < 20; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
